@@ -18,7 +18,7 @@ func split_input_to_numbers(input string) []int {
 	return numbers
 }
 
-func PartA(input string) string {
+func solve(input string, comparator func(int, int) bool, initial_value int) int {
 	freqs := make(map[int]int)
 
 	for _, number := range split_input_to_numbers(input) {
@@ -26,45 +26,37 @@ func PartA(input string) string {
 	}
 
 	var top, second, third int
+	top = initial_value
+	second = initial_value
+	third = initial_value
 	for number, frequency := range freqs {
-		if val, ok := freqs[top]; !ok || frequency > val{
+		if val, ok := freqs[top]; !ok || comparator(frequency, val){
 			third = second
 			second = top
 			top = number
-		} else if val, ok := freqs[second]; !ok || frequency > val{
+		} else if val, ok := freqs[second]; !ok ||comparator(frequency, val){
 			third = second
 			second = number
-		} else if val, ok := freqs[third]; !ok || frequency > val{
+		} else if val, ok := freqs[third]; !ok || comparator(frequency, val){
 			third = number
 		}
 	}
 
-	return strconv.Itoa(top * second * third)
+	return top * second * third
 }
 
-func PartB(input string) string {
-	freqs := make(map[int]int)
+func greater(a int, b int) bool {
+	return a > b
+}
 
-	for _, number := range split_input_to_numbers(input) {
-		freqs[number]++
-	}
+func less(a int, b int) bool {
+	return a < b
+}
 
-	var bottom, second, third int
-	bottom = math.MaxInt
-	second = math.MaxInt
-	third = math.MaxInt
-	for number, frequency := range freqs {
-		if val, ok := freqs[bottom]; !ok || frequency < val{
-			third = second
-			second = bottom
-			bottom = number
-		} else if val, ok := freqs[second]; !ok || frequency < val{
-			third = second
-			second = number
-		} else if val, ok := freqs[third]; !ok || frequency < val{
-			third = number
-		}
-	}
+func PartA(input string) int {
+	return solve(input, greater, 0)
+}
 
-	return strconv.Itoa(bottom * second * third)
+func PartB(input string) int {
+	return solve(input, less, math.MaxInt)
 }
