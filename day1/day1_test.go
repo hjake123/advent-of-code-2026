@@ -28,14 +28,14 @@ const example = `57
 
 func TestPartAExample(t *testing.T) {
 	got := PartA(example)
-	if got != "186276" {
-		t.Errorf("Example got %s; wanted 186276", got)
+	if got != 186276 {
+		t.Errorf("Example got %d; wanted 186276", got)
 	}
 }
 
 func TestPartBExample(t *testing.T) {
 	got := PartB(example)
-	if got != "193050" {
-		t.Errorf("Example got %s; wanted 193050", got)
+	if got != 193050 {
+		t.Errorf("Example got %d; wanted 193050", got)
 	}
 }
