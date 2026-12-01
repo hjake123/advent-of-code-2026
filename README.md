@@ -14,7 +14,7 @@ mkdir dayN
 cd dayN
 go mod init hyperlynx/aoc2026/dayN
 cd ..
-go mod edit -replace hyperlynx/aoc2026/dayN=dayN
+go mod edit -replace hyperlynx/aoc2026/dayN=./dayN
 go get hypelynx/aoc2026/dayN
 ```
 
