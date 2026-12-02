@@ -15,7 +15,7 @@ cd dayN
 go mod init hyperlynx/aoc2026/dayN
 cd ..
 go mod edit -replace hyperlynx/aoc2026/dayN=./dayN
-go get hypelynx/aoc2026/dayN
+go get hyperlynx/aoc2026/dayN
 ```
 
 Then, you add it to the include block in `aoc.go`, and call its Solve method, like so:

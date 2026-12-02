@@ -3,7 +3,9 @@ package main
 import (
 	"fmt"
 	"os"
+	"strings"
 	"hyperlynx/aoc2026/day1"
+	"hyperlynx/aoc2026/day2"
 )
 
 func load(path string) string {
@@ -11,7 +13,7 @@ func load(path string) string {
 	if err != nil {
 		fmt.Print(err)
 	}
-	return string(b)
+	return strings.TrimSpace(string(b))
 }
 
 
@@ -20,4 +22,8 @@ func main() {
 	day1_input := load("puzzle_inputs/day1")
 	fmt.Println("Day 1a:", day1.PartA(day1_input))
 	fmt.Println("Day 1b:", day1.PartB(day1_input))
+	day2_input := load("puzzle_inputs/day2")
+	fmt.Println("Day 2a:", day2.RobotDistance(day2_input))
+	fmt.Println("Day 2b:", day2.PartB(day2_input))
+
 }
