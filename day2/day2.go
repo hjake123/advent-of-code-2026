@@ -30,23 +30,11 @@ func rearrange(input string) string {
 	}
 
 	var rearranged strings.Builder
-	for range letters['r'] {
-		rearranged.WriteRune('r')
-	}
-	for range letters['v'] {
-		rearranged.WriteRune('v')
-	}
-	for range letters['b'] {
-		rearranged.WriteRune('b')
-	}
-	for range letters['g'] {
-		rearranged.WriteRune('g')
-	}
-	for range letters['y'] {
-		rearranged.WriteRune('y')
-	}
-	for range letters['o'] {
-		rearranged.WriteRune('o')
+	reversed_spectrum := "rvbgyo"
+	for _, letter := range reversed_spectrum {
+		for range letters[letter] {
+			rearranged.WriteRune(letter)
+		}
 	}
 
 	return rearranged.String()
