@@ -2,10 +2,11 @@ package day2
 
 import "strings"
 
-var spectrum = map[rune]int{'r':0, 'o':1, 'y':2, 'g':3, 'b':4, 'v':5}
+const spectrum = "roygbv"
+const reversed_spectrum = "rvbgyo"
 
 func distance(color rune, next_color rune) int {
-	raw_distance := spectrum[next_color] - spectrum[color]
+	raw_distance := strings.IndexRune(spectrum, next_color) - strings.IndexRune(spectrum, color)
 	if raw_distance < 1 {
 		return raw_distance + 6
 	}
@@ -24,13 +25,12 @@ func RobotDistance(program string) int {
 }
 
 func rearrange(input string) string {
-	var letters = make(map[rune]int)
+	letters := make(map[rune]int)
 	for _, letter := range input {
 		letters[letter]++
 	}
 
 	var rearranged strings.Builder
-	reversed_spectrum := "rvbgyo"
 	for _, letter := range reversed_spectrum {
 		for range letters[letter] {
 			rearranged.WriteRune(letter)
