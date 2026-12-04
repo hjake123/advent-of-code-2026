@@ -18,7 +18,7 @@ go mod edit -replace hyperlynx/aoc2026/dayN=./dayN
 go get hyperlynx/aoc2026/dayN
 ```
 
-Then, you add it to the include block in `aoc.go`, and call its Solve method, like so:
+Then, you add it to the include block in `aoc.go`, and call its PartA and PartB methods, like so:
 
 ```go
 package main
@@ -32,6 +32,8 @@ import (
 
 func main() {
     ...
-    fmt.Println(dayN.Solve())
+    dayN_input = load("puzzle_inputs/dayN")
+    fmt.Println(dayN.PartA(dayN_input))
+    fmt.Println(dayN.PartB(dayN_input))
 }
 ```
