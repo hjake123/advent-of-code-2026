@@ -3,7 +3,6 @@ package day5
 import (
 	"strconv"
 	"strings"
-	"slices"
 )
 
 type Button interface {
@@ -124,24 +123,20 @@ func parse_buttons(buttons_string string) []Button {
 	return buttons
 }
 
-func button_presser(buttons []Button, number_so_far string, depth uint) []int {
-	var numbers []int
-
+func button_presser(buttons []Button, number_so_far string, numbers *map[int]bool, depth uint) {
 	for _, button := range buttons {
 		modified_number := button.Press(number_so_far)
 		n, _ := strconv.Atoi(modified_number)
-		numbers = append(numbers, n)
+		(*numbers)[n] = true
 
 		if depth < 2 {
-			numbers = slices.AppendSeq(numbers, slices.Values(button_presser(buttons, modified_number, depth + 1)))
+			button_presser(buttons, modified_number, numbers, depth + 1)
 		}
 
 	}
-	return numbers
 }
 
-func super_button_presser(buttons []Button, number_so_far string) []int {
-	var numbers []int
+func super_button_presser(buttons []Button, number_so_far string, numbers *map[int]bool) {
 	for _, button := range buttons {
 		modified_number := button.Press(number_so_far)
 		if len(modified_number) > 4 {
@@ -149,10 +144,15 @@ func super_button_presser(buttons []Button, number_so_far string) []int {
 			continue
 		}
 		n, _ := strconv.Atoi(modified_number)
-		numbers = append(numbers, n)
-		numbers = slices.AppendSeq(numbers, slices.Values(super_button_presser(buttons, modified_number)))
+
+		_, present := (*numbers)[n]
+		if present {
+			continue
+		}
+
+		(*numbers)[n] = true
+		super_button_presser(buttons, modified_number, numbers)
 	}
-	return numbers
 }
 
 // For a list of Microwave Buttons, return the sum of every DISTINCT number that can be found by
@@ -161,14 +161,10 @@ func PartA(buttons_string string) int {
 	buttons := parse_buttons(buttons_string)
 	numbers := make(map[int]bool)
 
-	for _, number := range button_presser(buttons, "0", 0) {
-		numbers[number] = true
-	}
+	button_presser(buttons, "0", &numbers, 0)
 
 	var sum int
-	var check []int
 	for number := range numbers {
-		check = append(check, number)
 		sum += number
 	}
 	return sum
@@ -178,14 +174,10 @@ func PartB(buttons_string string) int {
 	buttons := parse_buttons(buttons_string)
 	numbers := make(map[int]bool)
 
-	for _, number := range super_button_presser(buttons, "0") {
-		numbers[number] = true
-	}
+	super_button_presser(buttons, "0", &numbers)
 
 	var sum int
-	var check []int
 	for number := range numbers {
-		check = append(check, number)
 		sum += number
 	}
 	return sum
