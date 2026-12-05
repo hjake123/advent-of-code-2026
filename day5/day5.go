@@ -3,7 +3,7 @@ package day5
 import (
 	"strconv"
 	"strings"
-	"fmt"
+	"slices"
 )
 
 type Button interface {
@@ -15,6 +15,9 @@ type AppendButton struct {
 }
 
 func (b AppendButton) Press(screen string) string {
+	if screen == "0" {
+		return b.A
+	}
 	return screen + b.A
 }
 
@@ -78,7 +81,7 @@ func (b BackspaceButton) Press(screen string) string {
 	if len(screen) == 1 {
 		return "0"
 	}
-	return screen[0:len(screen) - 2]
+	return screen[0:len(screen) - 1]
 }
 
 func (b BackspaceButton) String() string {
@@ -121,10 +124,70 @@ func parse_buttons(buttons_string string) []Button {
 	return buttons
 }
 
+func button_presser(buttons []Button, number_so_far string, depth uint) []int {
+	var numbers []int
+
+	for _, button := range buttons {
+		modified_number := button.Press(number_so_far)
+		n, _ := strconv.Atoi(modified_number)
+		numbers = append(numbers, n)
+
+		if depth < 2 {
+			numbers = slices.AppendSeq(numbers, slices.Values(button_presser(buttons, modified_number, depth + 1)))
+		}
+
+	}
+	return numbers
+}
+
+func super_button_presser(buttons []Button, number_so_far string) []int {
+	var numbers []int
+	for _, button := range buttons {
+		modified_number := button.Press(number_so_far)
+		if len(modified_number) > 4 {
+			// We're too long! Abort!
+			continue
+		}
+		n, _ := strconv.Atoi(modified_number)
+		numbers = append(numbers, n)
+		numbers = slices.AppendSeq(numbers, slices.Values(super_button_presser(buttons, modified_number)))
+	}
+	return numbers
+}
+
 // For a list of Microwave Buttons, return the sum of every DISTINCT number that can be found by
 // pressing three of the buttons (using recursive backtracking).
 func PartA(buttons_string string) int {
 	buttons := parse_buttons(buttons_string)
-	fmt.Println(buttons)
-	return len(buttons)
+	numbers := make(map[int]bool)
+
+	for _, number := range button_presser(buttons, "0", 0) {
+		numbers[number] = true
+	}
+
+	var sum int
+	var check []int
+	for number := range numbers {
+		check = append(check, number)
+		sum += number
+	}
+	return sum
 }
+
+func PartB(buttons_string string) int {
+	buttons := parse_buttons(buttons_string)
+	numbers := make(map[int]bool)
+
+	for _, number := range super_button_presser(buttons, "0") {
+		numbers[number] = true
+	}
+
+	var sum int
+	var check []int
+	for number := range numbers {
+		check = append(check, number)
+		sum += number
+	}
+	return sum
+}
+

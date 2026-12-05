@@ -10,3 +10,10 @@ func TestPartAExample(t *testing.T) {
 		t.Errorf("Got %d, expected 4268", got)
 	}
 }
+
+func TestPartBExample(t *testing.T) {
+	got := PartB(example)
+	if got != 35332647 {
+		t.Errorf("Got %d, expected 35332647", got)
+	}
+}
