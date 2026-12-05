@@ -38,14 +38,13 @@ func validate(barcode string, candidate string) bool {
 }
 
 func min_instructions(barcode string) int {
-	min_barcode := barcode
-	for i := len(barcode) - 1; i > 0; i-- {
+	for i := 1; i < len(barcode); i++ {
 		candidate := barcode[0:i]
 		if validate(barcode, candidate) {
-			min_barcode = candidate
+			return len(candidate)
 		}
 	}
-	return len(min_barcode)
+	return len(barcode)
 }
 
 func PartA(input string) int {
