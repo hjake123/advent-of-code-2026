@@ -17,3 +17,10 @@ func TestPartA(t *testing.T) {
 		t.Errorf("Got %d, expected 6", got)
 	}
 }
+
+func TestPartBExample(t *testing.T) {
+	got := PartBExample(example)
+	if got != "12,22" {
+		t.Errorf("Got %s, expected 12,22", got)
+	}
+}
