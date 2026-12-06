@@ -1,7 +1,6 @@
 package day6
 
 import (
-	//"fmt"
 	"math"
 	"slices"
 	"strconv"
@@ -162,11 +161,6 @@ func part_b_general(input string, l1_absolute coords, l2_absolute coords, l3_abs
 			}
 		}
 	}
-	//fmt.Println("Absolute:\t", l1_absolute, l2_absolute, l3_absolute, "??")
-	//fmt.Println("Grid:\t\t", l1_relative, l2_relative, l3_relative, target)
-
-	// Coerce l1_relative to be relative 0, 0
-	// and adjust the other relative coords to match
 
 	l2_relative.x -= l1_relative.x
 	l2_relative.y -= l1_relative.y
@@ -177,30 +171,24 @@ func part_b_general(input string, l1_absolute coords, l2_absolute coords, l3_abs
 	target.x -= l1_relative.x
 	target.y -= l1_relative.y
 
-	//fmt.Println("Relative:\t", "0,0", l2_relative, l3_relative, target)
-
 	if (math.Abs(float64(l2_relative.x)) != math.Abs(float64(l2_absolute.x - l1_absolute.x))) {
 		// x and y must be flipped
 		l2_relative = l2_relative.Swap()
 		l3_relative = l3_relative.Swap()
 		target = target.Swap()
 	}
-	//fmt.Println("Swapped:\t", "0,0", l2_relative, l3_relative, target)
 
 	if (l3_relative.x < 0) != ((l3_absolute.x - l1_absolute.x) < 0) || (l2_relative.x < 0) != ((l2_absolute.x - l1_absolute.x) < 0){
 		l2_relative.x *= -1
 		l3_relative.x *= -1
 		target.x *= -1
 	}
-	//fmt.Println("X-inverted:\t", "0,0", l2_relative, l3_relative, target)
 
 	if (l3_relative.y < 0) != ((l3_absolute.y - l1_absolute.y) < 0) || (l2_relative.y < 0) != ((l2_absolute.y - l1_absolute.y) < 0){
 		l2_relative.y *= -1
 		l3_relative.y *= -1
 		target.y *= -1
 	}
-
-	//fmt.Println("Y-inverted:\t", "0,0", l2_relative, l3_relative, target)
 
 	target.x = l1_absolute.x + target.x
 	target.y = l1_absolute.y + target.y
