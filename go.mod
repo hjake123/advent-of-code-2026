@@ -8,6 +8,7 @@ require (
 	hyperlynx/aoc2026/day3 v0.0.0-00010101000000-000000000000
 	hyperlynx/aoc2026/day4 v0.0.0-00010101000000-000000000000
 	hyperlynx/aoc2026/day5 v0.0.0-00010101000000-000000000000
+	hyperlynx/aoc2026/day6 v0.0.0-00010101000000-000000000000
 )
 
 replace hyperlynx/aoc2026/day1 => ./day1
@@ -19,3 +20,5 @@ replace hyperlynx/aoc2026/day3 => ./day3
 replace hyperlynx/aoc2026/day4 => ./day4
 
 replace hyperlynx/aoc2026/day5 => ./day5
+
+replace hyperlynx/aoc2026/day6 => ./day6

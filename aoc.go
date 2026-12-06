@@ -9,6 +9,7 @@ import (
 	"hyperlynx/aoc2026/day3"
 	"hyperlynx/aoc2026/day4"
 	"hyperlynx/aoc2026/day5"
+	"hyperlynx/aoc2026/day6"
 )
 
 func load(path string) string {
@@ -37,4 +38,6 @@ func main() {
 	day5_input := load("puzzle_inputs/day5")
 	fmt.Println("Day 5a:", day5.PartA(day5_input))
 	fmt.Println("Day 5b:", day5.PartB(day5_input))
+	day6_input := load("puzzle_inputs/day6")
+	fmt.Println("Day 6a:", day6.PartA(day6_input))
 }
