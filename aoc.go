@@ -40,4 +40,5 @@ func main() {
 	fmt.Println("Day 5b:", day5.PartB(day5_input))
 	day6_input := load("puzzle_inputs/day6")
 	fmt.Println("Day 6a:", day6.PartA(day6_input))
+	fmt.Println("Day 6b:", day6.PartB(day6_input))
 }

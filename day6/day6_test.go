@@ -21,6 +21,6 @@ func TestPartA(t *testing.T) {
 func TestPartBExample(t *testing.T) {
 	got := PartBExample(example)
 	if got != "12,22" {
-		t.Errorf("Got %s, expected 12,22", got)
+		t.Errorf("Got %s; expected 12,22", got)
 	}
 }

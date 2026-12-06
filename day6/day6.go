@@ -1,8 +1,8 @@
 package day6
 
 import (
+	//"fmt"
 	"math"
-	"fmt"
 	"slices"
 	"strconv"
 	"strings"
@@ -86,6 +86,10 @@ func (c coords) String() string {
 	return strconv.Itoa(c.x) + "," + strconv.Itoa(c.y)
 }
 
+func (c coords) Swap() coords {
+	return coords{c.y, c.x}
+}
+
 func build_grid(graph map[int][]int) [][]int {
 	var grid [][]int
 	var line, previous_line []int
@@ -118,7 +122,8 @@ func build_grid(graph map[int][]int) [][]int {
 
 	for len(grid) < int(math.Sqrt(float64(len(graph)))) {
 		grid = append(grid, line)
-		fmt.Println(line)
+		// fmt.Println(line)
+		// Uncomment this to see the grid
 
 		previous_line = line
 		line = make([]int, 0)
@@ -136,11 +141,72 @@ func build_grid(graph map[int][]int) [][]int {
 	return grid
 }
 
-func part_b_general(input string, l1 coords, l2 coords, l3 coords, target_id int) string {
+func part_b_general(input string, l1_absolute coords, l2_absolute coords, l3_absolute coords, target_id int) string {
 	lights := parse_lights(input)
-	fmt.Println(lights)
-	build_grid(lights)
-	return "unimplemented"
+	light_grid := build_grid(lights)
+
+	var l1_relative, l2_relative, l3_relative, target coords
+	for y, row := range light_grid {
+		for x, id := range row {
+			if id == 1 {
+				l1_relative = coords{x, y}
+			}
+			if id == 2 {
+				l2_relative = coords{x, y}
+			}
+			if id == 3 {
+				l3_relative = coords{x, y}
+			}
+			if id == target_id {
+				target = coords{x, y}
+			}
+		}
+	}
+	//fmt.Println("Absolute:\t", l1_absolute, l2_absolute, l3_absolute, "??")
+	//fmt.Println("Grid:\t\t", l1_relative, l2_relative, l3_relative, target)
+
+	// Coerce l1_relative to be relative 0, 0
+	// and adjust the other relative coords to match
+
+	l2_relative.x -= l1_relative.x
+	l2_relative.y -= l1_relative.y
+
+	l3_relative.x -= l1_relative.x
+	l3_relative.y -= l1_relative.y
+
+	target.x -= l1_relative.x
+	target.y -= l1_relative.y
+
+	//fmt.Println("Relative:\t", "0,0", l2_relative, l3_relative, target)
+
+	if (math.Abs(float64(l2_relative.x)) != math.Abs(float64(l2_absolute.x - l1_absolute.x))) {
+		// x and y must be flipped
+		l2_relative = l2_relative.Swap()
+		l3_relative = l3_relative.Swap()
+		target = target.Swap()
+	}
+	//fmt.Println("Swapped:\t", "0,0", l2_relative, l3_relative, target)
+
+	if (l3_relative.x < 0) != ((l3_absolute.x - l1_absolute.x) < 0) || (l2_relative.x < 0) != ((l2_absolute.x - l1_absolute.x) < 0){
+		l2_relative.x *= -1
+		l3_relative.x *= -1
+		target.x *= -1
+	}
+	//fmt.Println("X-inverted:\t", "0,0", l2_relative, l3_relative, target)
+
+	if (l3_relative.y < 0) != ((l3_absolute.y - l1_absolute.y) < 0) || (l2_relative.y < 0) != ((l2_absolute.y - l1_absolute.y) < 0){
+		l2_relative.y *= -1
+		l3_relative.y *= -1
+		target.y *= -1
+	}
+
+	//fmt.Println("Y-inverted:\t", "0,0", l2_relative, l3_relative, target)
+
+	target.x = l1_absolute.x + target.x
+	target.y = l1_absolute.y + target.y
+
+
+	return target.String()
 }
 
 func PartBExample(input string) string {
