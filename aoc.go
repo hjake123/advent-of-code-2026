@@ -44,5 +44,5 @@ func main() {
 	fmt.Println("Day 6b:", day6.PartB(day6_input))
 	day7_input := load("puzzle_inputs/day7")
 	fmt.Println("Day 7a:", day7.PartA(day7_input))
-	fmt.Println("Day 7b:", day7.PartB(day7_input))
+	fmt.Println("Day 7b:", day7.PartB(day7_input), "(incorrect)")
 }
