@@ -5,6 +5,7 @@ go 1.27.4
 require (
 	hyperlynx/aoc2026/day1 v0.0.0-unpublished
 	hyperlynx/aoc2026/day10 v0.0.0-00010101000000-000000000000
+	hyperlynx/aoc2026/day11 v0.0.0-00010101000000-000000000000
 	hyperlynx/aoc2026/day2 v0.0.0-00010101000000-000000000000
 	hyperlynx/aoc2026/day3 v0.0.0-00010101000000-000000000000
 	hyperlynx/aoc2026/day4 v0.0.0-00010101000000-000000000000
@@ -34,3 +35,5 @@ replace hyperlynx/aoc2026/day8 => ./day8
 replace hyperlynx/aoc2026/day9 => ./day9
 
 replace hyperlynx/aoc2026/day10 => ./day10
+
+replace hyperlynx/aoc2026/day11 => ./day11
