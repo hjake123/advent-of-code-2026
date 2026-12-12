@@ -1,11 +1,12 @@
 module hyperlynx/aoc2026
 
-go 1.27.4
+go 1.27.5
 
 require (
 	hyperlynx/aoc2026/day1 v0.0.0-unpublished
 	hyperlynx/aoc2026/day10 v0.0.0-00010101000000-000000000000
 	hyperlynx/aoc2026/day11 v0.0.0-00010101000000-000000000000
+	hyperlynx/aoc2026/day12 v0.0.0-00010101000000-000000000000
 	hyperlynx/aoc2026/day2 v0.0.0-00010101000000-000000000000
 	hyperlynx/aoc2026/day3 v0.0.0-00010101000000-000000000000
 	hyperlynx/aoc2026/day4 v0.0.0-00010101000000-000000000000
@@ -37,3 +38,5 @@ replace hyperlynx/aoc2026/day9 => ./day9
 replace hyperlynx/aoc2026/day10 => ./day10
 
 replace hyperlynx/aoc2026/day11 => ./day11
+
+replace hyperlynx/aoc2026/day12 => ./day12

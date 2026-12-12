@@ -82,8 +82,28 @@ func parse_rooms(input string) map[rune]room {
 	return rooms
 }
 
+type traversal struct {
+	up, right, down, left bool
+	length int
+}
+
+/*
+ * Here's the plan.
+ * The mundane shape of a room will have a path between two or more sides. Each connection between two sides is a "traversal"
+ * which has a set length.
+ *
+ * First, we need to calculate these.
+ *
+ * Once we have the traversals for the mundane rooms, solving a recursive-1 room is solving a weighted graph with edges weighted per the connections
+ * between the mundane rooms.
+ *
+ * This makes it possible to compute recursive-1 traversals for each room, by checking each of the sides of the room for the best traversal to another side. (! maybe a problem with multiple-input nodes??)
+ *
+ * Continue this process until we reach recursive-8, and can finally compute the left-to-right traversal
+ */
+
 func PartA(input string) int {
 	rooms := parse_rooms(input)
-	fmt.Println(rooms)
+	//fmt.Println(rooms)
 	return 0
 }
