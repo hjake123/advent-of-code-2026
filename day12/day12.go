@@ -104,6 +104,6 @@ type traversal struct {
 
 func PartA(input string) int {
 	rooms := parse_rooms(input)
-	//fmt.Println(rooms)
+	fmt.Println(rooms)
 	return 0
 }
